@@ -44,8 +44,8 @@ def main():
     full_counts = np.bincount(pos["i"].to_numpy(), minlength=n_items)
 
     # item groups use popularity over the full positive data, not the split
-    q25 = np.quantile(full_counts, 0.25)
-    top_quartile = full_counts >= q25
+    q75 = np.quantile(full_counts, 0.75)
+    top_quartile = full_counts > q75
     pop_pct = (full_counts.argsort().argsort() + 0.5) / n_items
     top20 = np.zeros(n_items, dtype=bool)
     top20[np.argsort(-full_counts)[: int(0.2 * n_items)]] = True
