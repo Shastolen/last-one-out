@@ -1,0 +1,3 @@
+protocol,mean_popularity_percentile,top20_percent_share,mean_log1p_positives,cold_test_items_avg
+random,0.8678278130226375,0.7676991883385788,6.183054872401542,2.6
+temporal,0.810706281919108,0.6373364253768428,5.771392295844647,4.2
