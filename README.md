@@ -6,7 +6,7 @@ I wanted to see how much the evaluation split alone can change a recommender's s
 
 ## What I found
 
-- **Random leave-one-out is about 2.2-2.8x more flattering than temporal leave-one-out.** For ALS, HR@10 goes from 0.093 (95% CI 0.087-0.099) under the temporal split to 0.222 (0.217-0.227) under the random split; NDCG@10 goes from 0.047 (0.044-0.051) to 0.120 (0.116-0.123). Every model moves by a similar factor.
+- **Random leave-one-out is about 2.2-2.8x more flattering than temporal leave-one-out.** For ALS, HR@10 goes from 0.093 (95% CI 0.087-0.099) under the temporal split to 0.222 (0.217-0.227) under the random split; NDCG@10 goes from 0.047 (0.043-0.050) to 0.120 (0.116-0.123). Every model moves by a similar factor.
 - **The model order does not change.** ALS beats PureSVD, item-kNN and popularity under both protocols. Only the absolute numbers change, which is enough to make cross-paper comparisons meaningless if the splits differ.
 - **The held-out items only explain part of it.** Temporal test items are less popular: mean popularity percentile 0.81 vs 0.87, and 64% vs 77% come from the top 20% most-rated movies. Restricting both protocols to holdouts in the most popular quartile (83% of random holdouts, 71% of temporal) still leaves a 1.9-2.2x gap on HR@10.
 - **Cold items are not driving it.** On average 2.6 (random) and 4.2 (temporal) held-out items per split have no positive interactions left in training. Dropping them changes HR@10 by at most 0.0001.
@@ -32,7 +32,7 @@ HR@10 and NDCG@10, mean over 5 seeds (HR CIs in brackets):
 | PureSVD | 0.184 [0.179, 0.189] | 0.080 [0.074, 0.086] | 2.28 | 0.107 | 0.041 | 2.60 |
 | ALS | 0.222 [0.217, 0.227] | 0.093 [0.087, 0.099] | 2.38 | 0.120 | 0.047 | 2.54 |
 
-Seed-to-seed standard deviation of HR@10 is 0.004-0.006 for random and 0.001-0.002 for temporal. The full set of CIs, including the paired ratio CIs, is in [`results/summary.csv`](results/summary.csv).
+Seed-to-seed standard deviation of HR@10 is 0.003-0.007 for random and 0.001-0.002 for temporal. The full set of CIs, including the paired ratio CIs, is in [`results/summary.csv`](results/summary.csv).
 
 Held-out items in the most popular quartile only:
 
@@ -45,7 +45,7 @@ Held-out items in the most popular quartile only:
 | PureSVD | 0.223 | 0.113 | 1.98 |
 | ALS | 0.265 | 0.129 | 2.06 |
 
-The four candidates are all strong on popular movies, so the top-quartile comparison has fewer easy differences to exploit; the gap still does not close.
+Even among the most popular quartile, where all four models do most of their hitting, the gap does not close.
 
 ## Caveats
 
